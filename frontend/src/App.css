@@ -1,0 +1,106 @@
+/* Global styles for the Forex Trading Terminal */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1e293b; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Card */
+.card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-positive { background-color: #052e16; color: #4ade80; }
+.badge-negative { background-color: #4c0519; color: #f87171; }
+.badge-neutral  { background-color: #1e293b; color: #94a3b8; }
+.badge-high     { background-color: #4c0519; color: #f87171; }
+.badge-medium   { background-color: #431407; color: #fb923c; }
+.badge-low      { background-color: #042f2e; color: #34d399; }
+
+/* Buttons */
+.btn {
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  border: none;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary { background-color: #3b82f6; color: white; }
+.btn-success { background-color: #22c55e; color: white; }
+.btn-danger  { background-color: #ef4444; color: white; }
+.btn-secondary { background-color: #334155; color: #f1f5f9; }
+
+/* Price colours */
+.price-up   { color: #4ade80; }
+.price-down { color: #f87171; }
+.price-flat { color: #94a3b8; }
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid #334155;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  animation: spin 0.8s linear infinite;
+  margin: auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Tab navigation */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  background-color: #1e293b;
+  border-radius: 10px;
+  padding: 4px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab-btn.active {
+  background-color: #3b82f6;
+  color: white;
+}
+.tab-btn:hover:not(.active) {
+  background-color: #334155;
+  color: #f1f5f9;
+}
