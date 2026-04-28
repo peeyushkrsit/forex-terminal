@@ -17,6 +17,8 @@ from sqlalchemy.orm import Session
 
 from backend.config import settings
 from backend.data.storage import get_db, init_db
+from backend.bpmn import models as _bpmn_models  # noqa: F401 – registers ORM models
+from backend.bpmn.router import router as bpmn_router
 from backend.api.finnhub import finnhub_client
 from backend.api.news import news_client
 from backend.api.calendar import calendar_client
@@ -57,6 +59,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Mount BPMN Dashboard router
+app.include_router(bpmn_router)
+
 
 # ---------------------------------------------------------------------------
 # Startup / shutdown
@@ -66,6 +71,14 @@ app.add_middleware(
 async def startup_event() -> None:
     init_db()
     logger.info("Database initialised.")
+    # Seed BPMN demo data
+    try:
+        from backend.bpmn.ingestion import seed_demo_data
+        from backend.data.storage import db_session
+        with db_session() as db:
+            seed_demo_data(db)
+    except Exception as exc:
+        logger.error("BPMN demo data seed failed: %s", exc)
 
 
 @app.on_event("shutdown")

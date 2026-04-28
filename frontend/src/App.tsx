@@ -6,8 +6,9 @@ import Signals from './components/Signals';
 import Analytics from './components/Analytics';
 import EconomicCalendar from './components/EconomicCalendar';
 import NewsPanel from './components/NewsPanel';
+import BPMNDashboard from './components/bpmn/BPMNDashboard';
 
-type Tab = 'dashboard' | 'charts' | 'signals' | 'analytics' | 'calendar' | 'news';
+type Tab = 'dashboard' | 'charts' | 'signals' | 'analytics' | 'calendar' | 'news' | 'bpmn';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: '📊' },
@@ -16,6 +17,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'analytics', label: 'Analytics', icon: '📉' },
   { id: 'calendar',  label: 'Calendar',  icon: '📅' },
   { id: 'news',      label: 'News',      icon: '📰' },
+  { id: 'bpmn',      label: 'BPMN',      icon: '⚙️' },
 ];
 
 const App: React.FC = () => {
@@ -67,6 +69,7 @@ const App: React.FC = () => {
         {activeTab === 'analytics' && <Analytics />}
         {activeTab === 'calendar'  && <EconomicCalendar />}
         {activeTab === 'news'      && <NewsPanel />}
+        {activeTab === 'bpmn'      && <BPMNDashboard />}
       </main>
 
       {/* Footer */}
